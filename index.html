@@ -1,356 +1,295 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Toko Penjual</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilih Jenis Login - TOKO UCEN JAYA</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        
+        body { 
+            width: 100vw; 
+            min-height: 100vh; 
+            background: linear-gradient(135deg, #78350f, #9a3412); 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            padding: 20px; 
+        }
 
-<style>
+        .login-card-container { 
+            background: #fff; 
+            width: 100%; 
+            max-width: 750px; 
+            border-radius: 16px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25); 
+            display: flex; 
+            overflow: hidden; 
+            flex-direction: row; 
+        }
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Arial,sans-serif;
-}
+        /* Sisi Kiri (Brand / Info) */
+        .brand-side { 
+            background: #78350f; 
+            color: #fff; 
+            flex: 1; 
+            padding: 40px 30px; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            text-align: center; 
+        }
 
-body{
-background:#f5f5f5;
-}
+        .brand-icon { 
+            font-size: 40px; 
+            margin-bottom: 15px; 
+            background: rgba(255,255,255,0.1); 
+            width: 70px; 
+            height: 70px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            border-radius: 50%; 
+        }
 
-header{
-background:#ee4d2d;
-padding:12px;
-display:flex;
-align-items:center;
-gap:10px;
-position:sticky;
-top:0;
-z-index:100;
-}
+        .brand-side h1 { 
+            font-size: 22px; 
+            letter-spacing: 2px; 
+            margin-bottom: 10px; 
+            text-transform: uppercase; 
+            font-weight: 800;
+        }
 
-.logo{
-color:white;
-font-size:22px;
-font-weight:bold;
-}
+        .brand-side p { 
+            font-size: 12px; 
+            color: #fed7aa; 
+            line-height: 1.5; 
+        }
 
-.search{
-flex:1;
-padding:10px;
-border:none;
-border-radius:5px;
-outline:none;
-}
+        /* Sisi Kanan (Pilihan Login) */
+        .options-side { 
+            flex: 1.2; 
+            padding: 40px 30px; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+        }
 
-.icon{
-font-size:22px;
-color:white;
-}
+        .options-title { 
+            font-size: 15px; 
+            font-weight: bold; 
+            color: #1f2937; 
+            margin-bottom: 20px; 
+            text-align: center; 
+            letter-spacing: 0.5px; 
+        }
 
-.banner{
-margin:10px;
-}
+        .role-card { 
+            border: 1px solid #e5e7eb; 
+            border-radius: 10px; 
+            padding: 15px; 
+            margin-bottom: 12px; 
+            cursor: pointer; 
+            transition: all 0.2s ease; 
+            display: flex; 
+            align-items: flex-start; 
+            gap: 12px; 
+            text-decoration: none; 
+            background: #fafaf9;
+        }
 
-.banner img{
-width:100%;
-border-radius:10px;
-height:180px;
-object-fit:cover;
-}
+        .role-card:hover { 
+            border-color: #ea580c; 
+            background: #fff7ed; 
+            transform: translateY(-2px); 
+            box-shadow: 0 4px 12px rgba(234,88,12,0.1); 
+        }
 
-.kategori{
-display:flex;
-overflow:auto;
-gap:10px;
-padding:10px;
-background:white;
-}
+        .role-icon { 
+            font-size: 22px; 
+            background: #ffedd5; 
+            color: #ea580c; 
+            width: 40px; 
+            height: 40px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            border-radius: 8px; 
+            flex-shrink: 0; 
+        }
 
-.kategori button{
-border:none;
-background:#ffe6df;
-color:#ee4d2d;
-padding:8px 14px;
-border-radius:20px;
-font-weight:bold;
-white-space:nowrap;
-}
+        .role-info h3 { 
+            font-size: 13px; 
+            font-weight: bold; 
+            color: #1f2937; 
+            margin-bottom: 3px; 
+        }
 
-.produk{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:12px;
-padding:12px;
-}
+        .role-info p { 
+            font-size: 11px; 
+            color: #6b7280; 
+            line-height: 1.4; 
+        }
 
-.card{
-background:white;
-border-radius:10px;
-overflow:hidden;
-box-shadow:0 2px 6px rgba(0,0,0,.15);
-}
+        /* Form Login Admin Modal / Hidden Box */
+        .admin-form-container {
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+        }
 
-.card img{
-width:100%;
-height:170px;
-object-fit:cover;
-}
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
 
-.info{
-padding:10px;
-}
+        .form-group label {
+            font-size: 11px;
+            font-weight: bold;
+            color: #374151;
+            text-transform: uppercase;
+        }
 
-.nama{
-font-size:15px;
-font-weight:bold;
-height:40px;
-}
+        .form-group input {
+            padding: 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 12px;
+            outline: none;
+        }
 
-.harga{
-color:#ee4d2d;
-font-size:20px;
-font-weight:bold;
-margin-top:5px;
-}
+        .form-group input:focus {
+            border-color: #ea580c;
+        }
 
-.rating{
-font-size:12px;
-color:#ff9800;
-margin-top:5px;
-}
+        .btn-submit {
+            background: #ea580c;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
 
-.aksi{
-display:flex;
-gap:5px;
-margin-top:10px;
-}
+        .btn-submit:hover {
+            background: #c2410c;
+        }
 
-.edit,.hapus{
-flex:1;
-border:none;
-padding:8px;
-color:white;
-border-radius:5px;
-cursor:pointer;
-}
+        .btn-back {
+            background: #6b7280;
+            color: #fff;
+            border: none;
+            padding: 8px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 11px;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+        }
 
-.edit{
-background:#f59e0b;
-}
+        .footer-note { 
+            text-align: center; 
+            font-size: 10px; 
+            color: #9ca3af; 
+            margin-top: 20px; 
+        }
 
-.hapus{
-background:#ef4444;
-}
-
-</style>
-
+        /* Responsif untuk HP / Layar Kecil */
+        @media (max-width: 650px) { 
+            .login-card-container { 
+                flex-direction: column; 
+                max-width: 400px; 
+            } 
+            .brand-side { 
+                padding: 30px 20px; 
+            } 
+            .options-side { 
+                padding: 30px 20px; 
+            } 
+        }
+    </style>
 </head>
-
 <body>
 
-<header>
+    <div class="login-card-container">
+        <div class="brand-side">
+            <div class="brand-icon">🛍️</div>
+            <h1>TOKO UCEN JAYA</h1>
+            <p>Belanja lebih mudah, cepat, dan aman.<br>Silakan masuk sebagai Customer atau Admin.</p>
+        </div>
 
-<div class="logo">🛒 TokoKu</div>
+        <div class="options-side" id="options-box">
+            <div class="options-title" id="box-title">Pilih Jenis Login</div>
 
-<input class="search" type="text" placeholder="Cari Produk...">
+            <a href="customer.html" class="role-card">
+                <div class="role-icon">👤</div>
+                <div class="role-info">
+                    <h3>Login Customer</h3>
+                    <p>Masuk untuk mulai berbelanja, melihat produk, mengelola keranjang dan checkout.</p>
+                </div>
+            </a>
 
-<div class="icon">🔔</div>
+            <div class="role-card" onclick="showAdminForm()">
+                <div class="role-icon">🛡️</div>
+                <div class="role-info">
+                    <h3>Login Admin</h3>
+                    <p>Masuk ke Dashboard Admin untuk mengelola produk, kategori, customer dan pesanan.</p>
+                </div>
+            </div>
 
-<div class="icon">🛒</div>
+            <div class="footer-note">&copy; 2026 TOKO UCEN JAYA</div>
+        </div>
 
-</header>
+        <div class="options-side" id="admin-form-box" style="display: none;">
+            <div class="options-title">🔐 Masukkan Akun Admin</div>
+            <form onsubmit="handleAdminLogin(event)">
+                <div class="form-group" style="margin-bottom: 12px;">
+                    <label>Nickname Admin (Bebas)</label>
+                    <input type="text" id="admin-nick" required placeholder="Contoh: AdminUcen">
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label>Password (Tampil Langsung di Kotak)</label>
+                    <input type="text" id="admin-pass" required value="admin123">
+                </div>
+                <button type="submit" class="btn-submit">Masuk Dashboard</button>
+                <button type="button" class="btn-back" onclick="hideAdminForm()" style="margin-top: 8px; width: 100%;">Kembali</button>
+            </form>
+            <div class="footer-note">&copy; 2026 TOKO UCEN JAYA</div>
+        </div>
+    </div>
 
-<div class="banner">
+    <script>
+        function showAdminForm() {
+            document.getElementById('options-box').style.display = 'none';
+            document.getElementById('admin-form-box').style.display = 'flex';
+        }
 
-<img src="https://picsum.photos/900/300">
+        function hideAdminForm() {
+            document.getElementById('admin-form-box').style.display = 'none';
+            document.getElementById('options-box').style.display = 'flex';
+        }
 
-</div>
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            let nick = document.getElementById('admin-nick').value.trim();
+            let pass = document.getElementById('admin-pass').value.trim();
 
-<div class="kategori">
-
-<button>Elektronik</button>
-<button>Gaming</button>
-<button>Fashion</button>
-<button>Sepatu</button>
-<button>Aksesoris</button>
-<button>Promo</button>
-
-</div>
-
-<div class="produk">
-<div class="card">
-<img src="https://picsum.photos/300/300?random=1">
-<div class="info">
-<div class="nama">Mouse Gaming RGB</div>
-<div class="harga">Rp150.000</div>
-<div class="rating">⭐⭐⭐⭐⭐ 4.9 | 1,2RB Terjual</div>
-<div class="aksi">
-<button class="edit">Edit</button>
-<button class="hapus">Hapus</button>
-</div>
-</div>
-</div>
-
-<div class="card">
-<img src="https://picsum.photos/300/300?random=2">
-<div class="info">
-<div class="nama">Keyboard Mechanical RGB</div>
-<div class="harga">Rp289.000</div>
-<div class="rating">⭐⭐⭐⭐⭐ 4.8 | 980 Terjual</div>
-<div class="aksi">
-<button class="edit">Edit</button>
-<button class="hapus">Hapus</button>
-</div>
-</div>
-</div>
-
-<div class="card">
-<img src="https://picsum.photos/300/300?random=3">
-<div class="info">
-<div class="nama">Headset Gaming</div>
-<div class="harga">Rp399.000</div>
-<div class="rating">⭐⭐⭐⭐⭐ 5.0 | 2RB Terjual</div>
-<div class="aksi">
-<button class="edit">Edit</button>
-<button class="hapus">Hapus</button>
-</div>
-</div>
-</div>
-
-<div class="card">
-<img src="https://picsum.photos/300/300?random=4">
-<div class="info">
-<div class="nama">Smartphone Android</div>
-<div class="harga">Rp3.499.000</div>
-<div class="rating">⭐⭐⭐⭐⭐ 4.9 | 600 Terjual</div>
-<div class="aksi">
-<button class="edit">Edit</button>
-<button class="hapus">Hapus</button>
-</div>
-</div>
-</div>
-
-<div class="card">
-<img src="https://picsum.photos/300/300?random=5">
-<div class="info">
-<div class="nama">Smartwatch</div>
-<div class="harga">Rp899.000</div>
-<div class="rating">⭐⭐⭐⭐⭐ 4.8 | 1RB Terjual</div>
-<div class="aksi">
-<button class="edit">Edit</button>
-<button class="hapus">Hapus</button>
-</div>
-</div>
-</div>
-
-<div class="card">
-<img src="https://picsum.photos/300/300?random=6">
-<div class="info">
-<div class="nama">Sepatu Sneakers</div>
-<div class="harga">Rp459.000</div>
-<div class="rating">⭐⭐⭐⭐⭐ 4.9 | 3RB Terjual</div>
-<div class="aksi">
-<button class="edit">Edit</button>
-<button class="hapus">Hapus</button>
-</div>
-</div>
-</div>
-
-<div class="card">
-<img src="https://picsum.photos/300/300?random=7">
-<div class="info">
-<div class="nama">Laptop Gaming</div>
-<div class="harga">Rp12.999.000</div>
-<div class="rating">⭐⭐⭐⭐⭐ 5.0 | 350 Terjual</div>
-<div class="aksi">
-<button class="edit">Edit</button>
-<button class="hapus">Hapus</button>
-</div>
-</div>
-</div>
-
-<div class="card">
-<img src="https://picsum.photos/300/300?random=8">
-<div class="info">
-<div class="nama">Power Bank 20.000mAh</div>
-<div class="harga">Rp199.000</div>
-<div class="rating">⭐⭐⭐⭐⭐ 4.7 | 4RB Terjual</div>
-<div class="aksi">
-<button class="edit">Edit</button>
-<button class="hapus">Hapus</button>
-</div>
-</div>
-</div>
-</div>
-
-<div style="padding:15px;">
-<button id="tambahProduk">+ Tambah Produk</button>
-</div>
-
-<style>
-#tambahProduk{
-width:100%;
-padding:12px;
-background:#ee4d2d;
-color:white;
-border:none;
-border-radius:8px;
-font-size:16px;
-font-weight:bold;
-cursor:pointer;
-margin-bottom:20px;
-}
-
-#tambahProduk:hover{
-background:#d84315;
-}
-</style>
-
-<script>
-
-document.querySelectorAll(".edit").forEach(function(btn){
-
-btn.onclick=function(){
-
-let nama=this.closest(".card").querySelector(".nama");
-let harga=this.closest(".card").querySelector(".harga");
-
-let namaBaru=prompt("Edit Nama Produk",nama.innerText);
-
-if(namaBaru){
-nama.innerText=namaBaru;
-}
-
-let hargaBaru=prompt("Edit Harga Produk",harga.innerText.replace("Rp","").replace(/\./g,""));
-
-if(hargaBaru){
-harga.innerText="Rp"+Number(hargaBaru).toLocaleString("id-ID");
-}
-
-}
-
-});
-
-document.querySelectorAll(".hapus").forEach(function(btn){
-
-btn.onclick=function(){
-
-if(confirm("Yakin ingin menghapus produk?")){
-this.closest(".card").remove();
-}
-
-}
-
-});
-
-document.getElementById("tambahProduk").onclick=function(){
-
-alert("Fitur tambah produk bisa kamu kembangkan lagi.");
-
-}
-
-</script>
+            // Nickname bebas (apa saja diterima), password wajib bernilai "admin123" agar guru tahu
+            if(nick !== "" && pass === "admin123") {
+                alert(`Login Berhasil! Selamat datang, ${nick}.`);
+                window.location.href = "admin.html";
+            } else {
+                alert("Password harus diisi 'admin123' agar sesuai ketentuan guru!");
+            }
+        }
+    </script>
 
 </body>
 </html>
