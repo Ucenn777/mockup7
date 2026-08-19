@@ -32,7 +32,6 @@
         .hero h1 { font-size: 14px; font-weight: bold; letter-spacing: 1px; margin-bottom: 2px; color: #ea580c; text-transform: uppercase; }
         .hero p { font-size: 10px; color: #4b5563; }
 
-        /* Banner Iklan Kompak & Bisa Diklik untuk Preview */
         .ad-slider-section {
             width: 100%;
             max-width: 1200px;
@@ -163,10 +162,6 @@
 
         .btn-primary { background: #f97316; color: #fff; border: none; padding: 9px; border-radius: 5px; cursor: pointer; font-weight: bold; text-transform: uppercase; font-size: 10px; width: 100%; }
 
-        /* Floating Chat Button */
-        .chat-float-btn { position: fixed; bottom: 20px; right: 20px; background: #10b981; color: #fff; padding: 10px 18px; border-radius: 30px; font-size: 12px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3); z-index: 999; border: none; display: flex; align-items: center; gap: 5px; }
-        .chat-float-btn:hover { background: #059669; }
-
         .order-history-section {
             background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; margin-top: 20px;
         }
@@ -232,14 +227,11 @@
         </div>
     </main>
 
-    <!-- Tombol Chat Bantuan Melayang -->
-    <button class="chat-float-btn" onclick="openModal('chatModal')">💬 Bantuan</button>
-
-    <!-- Modal Chat Pelanggan -->
+    <!-- Modal Chat Pelanggan (Hanya terpanggil lewat riwayat pesanan) -->
     <div class="modal-overlay" id="chatModal">
         <div class="modal-content">
             <button class="close-modal" onclick="closeModal('chatModal')">&times;</button>
-            <h3 style="margin-bottom: 10px; font-size: 13px;">Kirim Pesan ke Admin</h3>
+            <h3 style="margin-bottom: 10px; font-size: 13px;" id="chat-modal-title">Chat Admin Mengenai Pesanan</h3>
             <form onsubmit="sendCustomerChat(event)">
                 <div class="form-group">
                     <label>Nama Anda</label>
@@ -741,7 +733,7 @@
             initAdSlider();
             renderCustomerOrders();
 
-            alert("🎉 Pesanan Berhasil Dibuat!\nNomor Pesanan: " + newOrder.orderId + "\nSilakan cek status pembelianmu di bagian bawah halaman.");
+            alert("🎉 Pesanan Berhasil Dibuat!\nNomor Pesanan: " + newOrder.orderId + "\nTombol chat dengan admin telah aktif pada riwayat pesanan.");
         }
 
         function renderCustomerOrders() {
@@ -771,15 +763,26 @@
                             <b>Alamat:</b> ${o.buyer.address}<br>
                             <b>Pembayaran:</b> ${o.buyer.payment}
                         </div>
-                        <div style="font-size:10px; background:#f3f4f6; padding:5px; border-radius:4px; margin-bottom:5px;">
+                        <div style="font-size:10px; background:#f3f4f6; padding:5px; border-radius:4px; margin-bottom:8px;">
                             ${itemsListHtml}
                         </div>
-                        <div style="font-size:11px; font-weight:bold; color:#ea580c; text-align:right;">
+                        <div style="font-size:11px; font-weight:bold; color:#ea580c; text-align:right; margin-bottom: 8px;">
                             Total: Rp ${o.total.toLocaleString('id-ID')}
                         </div>
+                        <!-- Tombol Chat Khusus Muncul Jika Sudah Pesan -->
+                        <button onclick="openChatWithOrder('${o.orderId}')" 
+                            style="width: 100%; background: #10b981; color: #fff; border: none; padding: 6px; border-radius: 4px; font-size: 10px; font-weight: bold; cursor: pointer; text-transform: uppercase;">
+                            💬 Chat Admin Mengenai Pesanan Ini
+                        </button>
                     </div>
                 `;
             });
+        }
+
+        function openChatWithOrder(orderId) {
+            document.getElementById('chat-modal-title').innerText = "Chat Admin - Pesanan " + orderId;
+            document.getElementById('chat-msg').dataset.orderId = orderId;
+            openModal('chatModal');
         }
 
         function sendCustomerChat(e) {
@@ -787,10 +790,12 @@
             let name = document.getElementById('chat-name').value;
             let phone = document.getElementById('chat-phone').value;
             let message = document.getElementById('chat-msg').value;
+            let orderId = document.getElementById('chat-msg').dataset.orderId || "Umum";
 
             let chats = JSON.parse(localStorage.getItem('toko_chats')) || [];
             chats.unshift({
                 id: Date.now(),
+                orderId: orderId,
                 name: name,
                 phone: phone,
                 message: message,
@@ -798,8 +803,9 @@
             });
 
             localStorage.setItem('toko_chats', JSON.stringify(chats));
-            alert("Pesan berhasil dikirim ke Admin!");
+            alert("Pesan mengenai pesanan " + orderId + " berhasil dikirim ke Admin!");
             document.getElementById('chat-msg').value = "";
+            document.getElementById('chat-msg').dataset.orderId = "";
             closeModal('chatModal');
         }
 
