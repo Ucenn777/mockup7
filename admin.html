@@ -265,7 +265,7 @@
         <div id="tab-chats" class="card" style="display: none;">
             <div class="info-box">
                 <strong>💡 Fungsi Chat Pelanggan:</strong>
-                Daftar pertanyaan atau riwayat chat masuk dari pelanggan toko. Admin bisa langsung membalas pesan pembeli melalui tombol WhatsApp yang tersedia.
+                Daftar pertanyaan atau riwayat chat masuk dari pelanggan toko. Admin bisa memantau apakah pesan sudah dibalas atau belum, lalu membalasnya via WhatsApp.
             </div>
             <div class="card-title">Pesan Masuk dari Pelanggan</div>
             <div class="table-responsive">
@@ -276,11 +276,12 @@
                             <th>Nama Pelanggan</th>
                             <th>No. WhatsApp</th>
                             <th>Isi Pesan</th>
+                            <th>Status Balasan</th>
                             <th>Aksi Balas</th>
                         </tr>
                     </thead>
                     <tbody id="admin-chat-list">
-                        <tr><td colspan="5" style="text-align:center; color:#6b7280; padding:20px;">Belum ada pesan chat masuk.</td></tr>
+                        <tr><td colspan="6" style="text-align:center; color:#6b7280; padding:20px;">Belum ada pesan chat masuk.</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -485,7 +486,7 @@
             `).join('');
         }
 
-        // --- CHAT PELANGGAN ---
+        // --- CHAT PELANGGAN & STATUS UDH/BLM ---
         function getChats() { return JSON.parse(localStorage.getItem('toko_chats')) || []; }
 
         function renderChats() {
@@ -493,21 +494,51 @@
             let tbody = document.getElementById('admin-chat-list');
             
             if(chats.length === 0) {
-                tbody.innerHTML = "<tr><td colspan='5' style='text-align:center; color:#6b7280; padding:20px;'>Belum ada pesan chat masuk.</td></tr>";
+                tbody.innerHTML = "<tr><td colspan='6' style='text-align:center; color:#6b7280; padding:20px;'>Belum ada pesan chat masuk.</td></tr>";
                 return;
             }
 
-            tbody.innerHTML = chats.map(c => `
-                <tr>
-                    <td><span style="font-size:10px; color:#6b7280;">${c.date || '-'}</span></td>
-                    <td><b>${c.name || 'Pelanggan'}</b></td>
-                    <td>${c.phone || '-'}</td>
-                    <td>${c.message || '-'}</td>
-                    <td>
-                        <a href="https://wa.me/${(c.phone || '').replace(/^0/, '62')}?text=Halo%20${encodeURIComponent(c.name || '')},%20terkait%20pesan%20Anda%20di%20Toko%20Ucen%20Jaya..." target="_blank" class="btn-action" style="background:#25d366; text-decoration:none; display:inline-block; padding:6px 10px; width:auto;">💬 Balas WA</a>
-                    </td>
-                </tr>
-            `).join('');
+            tbody.innerHTML = chats.map((c, index) => {
+                let status = c.status || "Belum Dibalas";
+                let statusBg = status === "Sudah Dibalas" ? "#d1fae5" : "#fee2e2";
+                let statusColor = status === "Sudah Dibalas" ? "#065f46" : "#991b1b";
+
+                return `
+                    <tr>
+                        <td><span style="font-size:10px; color:#6b7280;">${c.date || '-'}</span></td>
+                        <td><b>${c.name || 'Pelanggan'}</b></td>
+                        <td>${c.phone || '-'}</td>
+                        <td>${c.message || '-'}</td>
+                        <td>
+                            <select class="status-select" onchange="updateChatStatus(${index}, this.value)" style="background: ${statusBg}; color: ${statusColor}; border-color: ${status === 'Sudah Dibalas' ? '#10b981' : '#ef4444'};">
+                                <option value="Belum Dibalas" ${status === 'Belum Dibalas' ? 'selected' : ''}>❌ Belum</option>
+                                <option value="Sudah Dibalas" ${status === 'Sudah Dibalas' ? 'selected' : ''}>✅ Sudah</option>
+                            </select>
+                        </td>
+                        <td>
+                            <a href="https://wa.me/${(c.phone || '').replace(/^0/, '62')}?text=Halo%20${encodeURIComponent(c.name || '')},%20terkait%20pesan%20Anda%20di%20Toko%20Ucen%20Jaya..." target="_blank" onclick="markChatAsReplied(${index})" class="btn-action" style="background:#25d366; text-decoration:none; display:inline-block; padding:6px 10px; width:auto;">💬 Balas</a>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function updateChatStatus(index, newStatus) {
+            let chats = getChats();
+            if(chats[index]) {
+                chats[index].status = newStatus;
+                localStorage.setItem('toko_chats', JSON.stringify(chats));
+                renderChats();
+            }
+        }
+
+        function markChatAsReplied(index) {
+            let chats = getChats();
+            if(chats[index]) {
+                chats[index].status = "Sudah Dibalas";
+                localStorage.setItem('toko_chats', JSON.stringify(chats));
+                setTimeout(renderChats, 500);
+            }
         }
 
         window.onload = function() {
