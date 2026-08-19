@@ -227,7 +227,7 @@
         </div>
     </main>
 
-    <!-- Modal Chat Pelanggan (Hanya terpanggil lewat riwayat pesanan) -->
+    <!-- Modal Chat Pelanggan -->
     <div class="modal-overlay" id="chatModal">
         <div class="modal-content">
             <button class="close-modal" onclick="closeModal('chatModal')">&times;</button>
@@ -712,7 +712,7 @@
                 buyer: { name, phone, address, payment },
                 items: checkoutTargetItems,
                 total: totalAmount,
-                status: 'Menunggu Konfirmasi'
+                status: 'Pending'
             };
 
             orders.unshift(newOrder);
@@ -769,7 +769,6 @@
                         <div style="font-size:11px; font-weight:bold; color:#ea580c; text-align:right; margin-bottom: 8px;">
                             Total: Rp ${o.total.toLocaleString('id-ID')}
                         </div>
-                        <!-- Tombol Chat Khusus Muncul Jika Sudah Pesan -->
                         <button onclick="openChatWithOrder('${o.orderId}')" 
                             style="width: 100%; background: #10b981; color: #fff; border: none; padding: 6px; border-radius: 4px; font-size: 10px; font-weight: bold; cursor: pointer; text-transform: uppercase;">
                             💬 Chat Admin Mengenai Pesanan Ini
@@ -799,7 +798,8 @@
                 name: name,
                 phone: phone,
                 message: message,
-                date: new Date().toLocaleString('id-ID')
+                date: new Date().toLocaleString('id-ID'),
+                status: "Belum Dibalas"
             });
 
             localStorage.setItem('toko_chats', JSON.stringify(chats));
